@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Release builds notarize and staple the app before it goes into the DMG, so a first launch works offline.
+
 ## 0.5.1
 
 - Licensed under the Zyvor Production License v1.0: free for non-production use, a commercial license is required for production. SPDX headers added to every source file.

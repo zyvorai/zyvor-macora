@@ -430,7 +430,10 @@ mod tests {
 
     #[test]
     fn safe_neutralizes_bidi_and_zero_width_characters() {
-        assert_eq!(safe("a\u{202E}b\u{200B}c\u{2066}d"), "a\u{FFFD}b\u{FFFD}c\u{FFFD}d");
+        assert_eq!(
+            safe("a\u{202E}b\u{200B}c\u{2066}d"),
+            "a\u{FFFD}b\u{FFFD}c\u{FFFD}d"
+        );
         assert_eq!(safe("plain\nünï"), "plain\nünï");
     }
 
