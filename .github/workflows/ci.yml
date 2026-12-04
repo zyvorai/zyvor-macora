@@ -10,7 +10,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15, ubuntu-latest]
+        # GitHub retired the macos-14 hosted images on 2 November 2026, so macos-15
+        # is the oldest macOS a hosted runner offers. The macOS 14.0 floor is
+        # checked at build time in native-app.
+        os: [macos-15, macos-26, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -27,12 +30,20 @@ jobs:
         if: runner.os == 'macOS'
         run: scripts/smoke-cli.sh
   native-app:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Build and test native application
         run: ./scripts/build-macos.sh
+      - name: Binaries still target macOS 14.0
+        run: |
+          for bin in dist/Macora.app/Contents/MacOS/Macora dist/Macora.app/Contents/Resources/macora; do
+            minos="$(xcrun vtool -show-build "$bin" | awk '$1 == "minos" { print $2; exit }')"
+            echo "$bin: minos ${minos:-missing}"
+            test -n "$minos"
+            test "$(printf '%s\n14.0\n' "$minos" | sort -V | tail -1)" = 14.0
+          done
       - name: Read-only native diagnostics
         run: ./target/release/macora doctor
       - name: Preserve app bundle permissions
