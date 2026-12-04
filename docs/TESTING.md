@@ -59,7 +59,9 @@ open dist/Macora.app
 
 19 native unit-test methods cover palette search, schema uniqueness, snapshot comparison, redaction, service parsing, typed IPv4/IPv6/DNS input, proxy limits, device/service validation, shell quoting, exact service ordering, cache/IPv6 plans, schema versioning and rate resets. They build plans only; they do not mutate the test machine.
 
-GitHub Actions builds the Rust project on macOS 14/15 and Linux, checks the declared Rust 1.74 minimum, builds/tests the native package on macOS, and performs read-only interface/doctor smoke checks. CI does not exercise administrator prompts or edit its runner's networking.
+GitHub Actions builds the Rust project on macOS 15/26 and Linux, checks the declared Rust 1.74 minimum, builds/tests the native package on macOS, and performs read-only interface/doctor smoke checks. CI does not exercise administrator prompts or edit its runner's networking.
+
+GitHub retired its macOS 14 hosted runners on 2 November 2026, so CI no longer runs MACORA on macOS 14. The native job fails if either bundled binary requires anything newer than macOS 14.0, and the Swift package keeps `.macOS(.v14)` as its deployment target, but runtime behaviour on macOS 14 needs a manual check on a Mac running it.
 
 ## Manual Mac acceptance
 

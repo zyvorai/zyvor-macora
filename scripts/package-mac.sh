@@ -39,6 +39,13 @@ tar -C "$stage" -czf "$out/macora-$version-$arch-apple-darwin.tar.gz" "macora-$v
 # Native app (also runs Rust and Swift tests).
 ./scripts/build-macos.sh
 app="$root/dist/Macora.app"
+# Notarize and staple the .app itself before it is copied anywhere, so a first launch works offline.
+if [[ -n "${NOTARY_PROFILE:-}" && -n "${MACORA_SIGN_IDENTITY:-}" ]]; then
+  ditto -c -k --keepParent "$app" "$stage/app.zip"
+  xcrun notarytool submit "$stage/app.zip" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$app"
+  xcrun stapler validate "$app"
+fi
 mkdir -p "$stage/dmg"; ditto "$app" "$stage/dmg/Macora.app"; ln -s /Applications "$stage/dmg/Applications"
 hdiutil create -volname "Macora $version" -srcfolder "$stage/dmg" -ov -format UDZO "$out/Macora-$version.dmg" >/dev/null
 # Sign the disk image itself so Gatekeeper accepts it (the app inside is already signed).
