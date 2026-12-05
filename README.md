@@ -89,6 +89,16 @@ brew install zyvorai/tap/macora          # the command line tool only
 
 Install one or the other: they provide the same `macora` command.
 
+**Upgrade:** replace `Macora.app` (or run the newer `.pkg`), or `brew upgrade`.
+
+**Uninstall:** quit MACORA (also from its menu bar item), then, depending on how you installed it:
+
+- DMG: delete `/Applications/Macora.app`.
+- `.pkg`: delete `/Applications/Macora.app`, then `sudo rm /usr/local/bin/macora` and `sudo pkgutil --forget dev.zyvor.macora`.
+- Homebrew: `brew uninstall --cask zyvorai/tap/macora` (add `--zap` to remove preferences too), or `brew uninstall zyvorai/tap/macora`.
+- Source install: from the prefix you used, delete `bin/macora`, `share/man/man1/macora.1`, `share/zsh/site-functions/_macora`, `share/bash-completion/completions/macora` and `share/fish/vendor_completions.d/macora.fish`.
+- Settings: `defaults delete dev.zyvor.macora`. Remove the `macora init` line from your shell startup file if you added it.
+
 **Shell setup:** `eval "$(macora init zsh)"` in `~/.zshrc` turns on tab completion with descriptions, hostname and file completion where they make sense, and grey inline suggestions as you type (skipped if zsh-autosuggestions is loaded). Use `macora init bash` or `macora init fish | source` for the other shells. The cask also installs the completion files on its own. A mistyped command gets a hint: `macora dia` answers "Did you mean `diagnose`?".
 
 Recent Homebrew requires tap trust. If it reports that `zyvorai/tap` is not trusted, run `brew trust --cask zyvorai/tap/macora` (or `brew trust --formula zyvorai/tap/macora` for the CLI) and install again. Warnings about other taps you have installed are unrelated.

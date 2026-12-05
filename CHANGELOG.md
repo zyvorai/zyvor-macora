@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The app clears the error banner from a failed baseline import once a later import succeeds.
+- README: upgrade and uninstall steps.
 - Release builds notarize and staple the app before it goes into the DMG, so a first launch works offline.
 
 ## 0.5.1
