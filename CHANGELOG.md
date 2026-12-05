@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The app clears the error banner from a failed baseline import once a later import succeeds.
+- README: upgrade and uninstall steps.
 - Release builds notarize and staple the app before it goes into the DMG, so a first launch works offline.
 - CI: GitHub retired its macOS 14 hosted runners, so CI now builds on macOS 15 and 26 (native app on 15). It fails if the app or bundled CLI needs anything newer than macOS 14.0, but nothing runs on macOS 14 itself any more.
 

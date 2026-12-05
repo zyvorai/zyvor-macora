@@ -70,6 +70,7 @@ import UniformTypeIdentifiers
             guard size <= 8 * 1024 * 1024 else { throw MacoraError.message("Baseline exceeds 8 MiB") }
             baseline = try NetworkSnapshot.decode(Data(contentsOf: url))
             baselineLabel = url.lastPathComponent; baselineDate = nil
+            actionError = nil  // an earlier failed import no longer applies
         } catch { self.actionError = error.localizedDescription }
     }
     let demo = ProcessInfo.processInfo.arguments.contains("--demo")
