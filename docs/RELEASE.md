@@ -33,6 +33,7 @@ scripts/package-mac.sh X.Y.Z
 ```
 
 - The CLI tarball is signed with the hardened runtime but **not notarized**; the DMG and pkg are notarized and stapled.
+- `Macora.app` is notarized and stapled on its own before it goes into the DMG and pkg, so a first launch works offline. That is one extra notary submission per release.
 - The app bundle is built for the machine's architecture (Apple silicon); the CLI is universal when both Apple targets are installed.
 - `productbuild`/`pkgbuild --sign` needs the keychain unlocked in a **GUI session**. Over plain SSH it fails with `errSecInteractionNotAllowed`. Run the packaging from a `.command` file opened with `open -a Terminal`, which writes a log and a `.done` marker you can poll. The first use of the Installer key shows a keychain prompt; choose Always Allow.
 - A Mac that was asleep can come back with a new address and a locked keychain. Confirm its SSH host key against your saved fingerprint before trusting the new address.
@@ -51,6 +52,7 @@ xcrun stapler validate Macora-X.Y.Z.dmg Macora-X.Y.Z.pkg
 spctl -a -vv -t open --context context:primary-signature Macora-X.Y.Z.dmg   # Notarized Developer ID
 spctl -a -vv -t install Macora-X.Y.Z.pkg
 hdiutil attach Macora-X.Y.Z.dmg -nobrowse -mountpoint m
+xcrun stapler validate m/Macora.app
 spctl -a -vv m/Macora.app; codesign --verify --deep --strict m/Macora.app
 defaults read "$PWD/m/Macora.app/Contents/Info" CFBundleShortVersionString
 python3 scripts/verify-cli.py m/Macora.app/Contents/Resources/macora
