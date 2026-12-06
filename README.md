@@ -10,9 +10,9 @@ A native macOS app, a command line tool and a terminal workspace that explain wh
 
 <br />
 
-**[Download Macora 0.5.0](https://github.com/zyvorai/zyvor-macora/releases/tag/v0.5.0)** &nbsp;·&nbsp; [Website](https://zyvorai.github.io/zyvor-macora/) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Client overview (PDF)](docs/MACORA-Client-Overview.pdf)
+**[Download Macora 0.5.1](https://github.com/zyvorai/zyvor-macora/releases/tag/v0.5.1)** &nbsp;·&nbsp; [Website](https://zyvorai.github.io/zyvor-macora/) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Client overview (PDF)](docs/MACORA-Client-Overview.pdf)
 
-`Macora-0.5.0.dmg` · macOS 14 or later · Apple silicon · Developer ID signed and notarized · Zyvor Production Licence v2.0
+`Macora-0.5.1.dmg` · macOS 14 or later · Apple silicon · Developer ID signed and notarized · Zyvor Production Licence v2.0
 
 [![License](https://img.shields.io/badge/license-Zyvor%20Production%202.0-0071e3)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-2997ff)](#install)
@@ -66,13 +66,13 @@ And the full-screen workspace, `macora tui`:
 
 Needs macOS 14 or later on Apple silicon. Intel Macs are not verified.
 
-**Download.** Get `Macora-0.5.0.dmg` (drag to Applications) or `Macora-0.5.0.pkg` from the [Releases page](https://github.com/zyvorai/zyvor-macora/releases), or from the [site](https://zyvorai.github.io/zyvor-macora/#start). Both are signed with Zyvor AI Labs' Developer ID and **notarized by Apple**, so they open without a Gatekeeper warning; each has a `.sha256`:
+**Download.** Get `Macora-0.5.1.dmg` (drag to Applications) or `Macora-0.5.1.pkg` from the [Releases page](https://github.com/zyvorai/zyvor-macora/releases), or from the [site](https://zyvorai.github.io/zyvor-macora/#start). Both are signed with Zyvor AI Labs' Developer ID and **notarized by Apple**, so they open without a Gatekeeper warning; each has a `.sha256`:
 
 ```sh
-shasum -a 256 -c Macora-0.5.0.dmg.sha256
+shasum -a 256 -c Macora-0.5.1.dmg.sha256
 ```
 
-The release also has a CLI tarball, `macora-0.5.0-arm64-apple-darwin.tar.gz` (with its `.sha256`). It is signed but not notarized; if macOS blocks it after download, run `xattr -d com.apple.quarantine macora` once. The pkg links the bundled command line tool to `/usr/local/bin/macora`; if that folder cannot be written the install still succeeds and you can run it from `/Applications/Macora.app/Contents/Resources/macora`.
+The release also has a CLI tarball, `macora-0.5.1-arm64-apple-darwin.tar.gz` (with its `.sha256`). It is signed but not notarized; if macOS blocks it after download, run `xattr -d com.apple.quarantine macora` once. The pkg links the bundled command line tool to `/usr/local/bin/macora`; if that folder cannot be written the install still succeeds and you can run it from `/Applications/Macora.app/Contents/Resources/macora`.
 
 **Homebrew** (the cask installs the notarized app and puts `macora` on your PATH; the formula installs just the CLI):
 
