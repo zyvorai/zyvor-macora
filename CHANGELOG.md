@@ -1,16 +1,14 @@
 # Changelog
 
-## Unreleased
-
-- The app clears the error banner from a failed baseline import once a later import succeeds.
-- README: upgrade and uninstall steps.
-- Release builds notarize and staple the app before it goes into the DMG, so a first launch works offline.
-- CI: GitHub retired its macOS 14 hosted runners, so CI now builds on macOS 15 and 26 (native app on 15). It fails if the app or bundled CLI needs anything newer than macOS 14.0, but nothing runs on macOS 14 itself any more.
-
 ## 0.5.1
 
-- Licensed under the Zyvor Production License v1.0: free for non-production use, a commercial license is required for production. SPDX headers added to every file.
-- Documentation and social cards refreshed.
+- Licensed under the Zyvor Production Licence v2.0: free for non-production use, a commercial license is required for production. SPDX headers added to every file.
+- `macora list json` prints the interface list as JSON.
+- The app's accent colour menu shows coloured swatches.
+- The app clears the error banner from a failed baseline import once a later import succeeds.
+- Documentation and social cards refreshed; README has upgrade and uninstall steps.
+- Release builds notarize and staple the app before it goes into the DMG, so a first launch works offline.
+- CI: GitHub retired its macOS 14 hosted runners, so CI now builds on macOS 15 and 26 (native app on 15). It fails if the app or bundled CLI needs anything newer than macOS 14.0, but nothing runs on macOS 14 itself any more.
 
 ## 0.5.0
 
