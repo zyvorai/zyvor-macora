@@ -2,6 +2,8 @@
 
 <img src="docs/assets/hero.svg" width="100%" alt="Macora: your Mac's network, made clear. A Mac app, command line tool and terminal workspace.">
 
+<p align="center"><b>One command that names the layer where your network is actually broken.</b></p>
+
 [![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-macora?label=release&color=0071e3)](https://github.com/zyvorai/zyvor-macora/releases)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
@@ -38,15 +40,58 @@ Homebrew tap trust, checksums, the CLI tarball, shell setup and uninstall: [Inst
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Diagnose** | Link, router, internet, DNS, HTTPS and path MTU, naming the lowest layer that is really wrong, with what to try. [How it works](docs/DIAGNOSE.md) |
-| **Interfaces explained** | Grouped, with each flag, scoped IPv6 address and bridge member in plain words. |
-| **Native app** | Live traffic, Wi-Fi, services, diagnostics and a menu bar panel. [Native app](docs/GUIDE.md#native-app) |
-| **Command line and TUI** | `json` on every command, shell completions and a full-screen workspace. [Cookbook](docs/GUIDE.md#cli-cookbook) |
-| **Read-only by default** | Nothing changes without a preview and an explicit `apply` or authorization dialog. |
-| **Share safely** | `redact` masks IP and MAC addresses; it does not anonymize names, SSIDs or proxy settings. |
-| **Local-first** | No telemetry. Network checks run only when you start them. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Diagnose**<br>
+Link, router, internet, DNS, HTTPS and path MTU, naming the lowest layer that is really wrong, with what to try. [How it works](docs/DIAGNOSE.md)
+
+</td>
+<td width="50%" valign="top">
+
+**Interfaces explained**<br>
+Grouped, with each flag, scoped IPv6 address and bridge member in plain words.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Native app**<br>
+Live traffic, Wi-Fi, services, diagnostics and a menu bar panel. [Native app](docs/GUIDE.md#native-app)
+
+</td>
+<td width="50%" valign="top">
+
+**Command line and TUI**<br>
+`json` on every command, shell completions and a full-screen workspace. [Cookbook](docs/GUIDE.md#cli-cookbook)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Read-only by default**<br>
+Nothing changes without a preview and an explicit `apply` or authorization dialog.
+
+</td>
+<td width="50%" valign="top">
+
+**Share safely**<br>
+`redact` masks IP and MAC addresses; it does not anonymize names, SSIDs or proxy settings.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**Local-first**<br>
+No telemetry. Network checks run only when you start them.
+
+</td>
+</tr>
+</table>
 
 ## Documentation
 
