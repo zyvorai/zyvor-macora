@@ -100,7 +100,6 @@ macora net undo apply                # go back
 - `apply confirm 30` (5 to 600 seconds) puts the old settings back unless you type `keep`. A separate helper process does this, so it still happens if the terminal or SSH session is lost. It cannot run while the Mac is asleep or if the Mac restarts.
 - `net undo apply` reverts the newest change that has not been undone; run it again for the one before.
 - **Cannot be undone:** joining a Wi-Fi network (macOS does not reveal the previous password) and replacing a proxy that uses a password. `confirm` is refused for these.
-- Undoing an auto-proxy URL that was never set leaves a blank, switched-off value, because macOS does not accept an empty one.
 - `net history` covers changes made by the command line, not the app or System Settings. It is kept in `~/Library/Application Support/Macora/history`, readable only by you, without passwords.
 
 ### IPv6, search domains, services, order and Wi-Fi
@@ -125,6 +124,59 @@ macora net flush apply                       # flush the DNS caches
 ```
 
 These change no setting, so there is nothing to undo and nothing is added to the history. `net flush` can clear the directory cache as you; telling `mDNSResponder` needs root. MACORA never runs sudo: it reports that the step was skipped and prints the command.
+
+### Profiles
+
+```sh
+macora net save home                          # every service, as set now
+macora net save office Wi-Fi Ethernet         # only these
+macora net list
+macora net show-profile office
+macora net diff office                        # what differs from this Mac
+macora net diff home office                   # one profile against another
+macora net use office                         # preview, before → after
+macora net use office apply confirm 30        # switch; back again unless you type keep
+macora net undo apply                         # revert the whole switch
+macora net export office > office.profile
+macora net import office.profile as work
+macora net delete work
+```
+
+A profile is one text file, `NAME.profile`, in `~/Library/Application Support/Macora/profiles` (`MACORA_PROFILE_DIR` overrides it; with only `MACORA_STATE_DIR` set it is `profiles` inside that). You can edit it:
+
+```text
+macora-profile 1
+
+[service Wi-Fi]
+enabled = on
+ipv4 = manual 192.168.1.50 255.255.255.0 192.168.1.1
+ipv6 = automatic
+dns = 1.1.1.1 9.9.9.9
+search = corp.example
+web-proxy = proxy.example 3128
+secure-web-proxy = off
+socks-proxy = off
+auto-proxy = off
+```
+
+| Setting | Values |
+| --- | --- |
+| `enabled` | `on`, `off` |
+| `ipv4` | `dhcp [CLIENT-ID]`, `manual IP MASK ROUTER`, `bootp`, `dhcp-router IP` |
+| `ipv6` | `automatic`, `off`, `linklocal`, `manual ADDRESS PREFIX ROUTER` |
+| `dns` | `automatic`, or up to 16 addresses |
+| `search` | `none`, or up to 16 domains |
+| `web-proxy`, `secure-web-proxy`, `socks-proxy` | `off`, `HOST PORT` |
+| `auto-proxy` | `off`, or an `http://`, `https://` or `file://` URL |
+
+- A setting that is not listed is left as it is. A service this Mac does not have is skipped and named.
+- Profiles hold no passwords, and no user name in a proxy host or URL. Replacing a proxy that uses a password cannot be undone; the preview says so, `confirm` is refused, and `net undo apply` puts back the rest.
+- Service order, Wi-Fi power and Wi-Fi networks are not part of a profile.
+- A file is checked value by value before it is used; one unknown or bad line rejects all of it. Read a profile from someone else with `net use NAME` before applying it: a valid proxy or DNS server can still be a hostile one.
+
+### Guided menu
+
+`macora net` on a terminal lists the services, shows the one you pick, asks for a setting and a value, previews the change and asks before applying. A change that can be undone is applied with a 30 second `keep` timer. When input or output is not a terminal, `macora net` prints `net show` as before.
 
 ## Diagnose and fix
 

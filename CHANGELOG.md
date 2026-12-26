@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.0
+
+### In the app
+- **Before → after:** the Configure sheet shows the current value next to the new one before you authorize.
+- **Undo and history:** an Undo button and a list of changes, including those made from the terminal.
+- **Profiles:** save the current settings, preview and apply a saved set, delete it.
+
+### In the command line tool
+- **Network profiles:** `macora net save NAME [SERVICE...]` keeps the current settings in a readable file, without passwords. `net list`, `show-profile`, `diff A [B]`, `use`, `delete`, `export` and `import` work with them, with `json`.
+- **`net use NAME`** previews before → after and changes only what differs. `apply` and `apply confirm N` record one history entry, so `net undo apply` reverts the whole switch, including one that stopped part way.
+- Imported and hand-edited profiles are checked value by value; one bad line rejects the file.
+- **`macora net`** on a terminal opens a guided menu: pick a service and a setting, preview, then apply with a safety timer. Elsewhere it still prints `net show`.
+- Shell completion offers profile names, and service names with spaces or a disabled mark now complete correctly in bash and fish.
+- A mistyped or incomplete `net` command says how that command is written.
+- Undoing an auto-proxy URL that was never set now restores it exactly, not as a blank.
+
 ## 0.6.0
 
 The new commands are in the command line tool; the app is unchanged apart from the bundled CLI.
