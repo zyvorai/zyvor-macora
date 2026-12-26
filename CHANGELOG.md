@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.6.0
+
+The new commands are in the command line tool; the app is unchanged apart from the bundled CLI.
+
+- **`macora net show [SERVICE]`:** address, router, IPv6, DNS, search domains, proxy and MTU for each network service.
+- **Before → after:** every configuration preview shows the current value and the new one.
+- **Undo:** each `apply` first records how to go back. `macora net history` lists the changes and `macora net undo apply` reverts the last one. Joining a Wi-Fi network cannot be undone, because macOS does not reveal the previous password.
+- **`apply confirm 30`:** the old settings return unless you type `keep` within 30 seconds, even if the terminal or SSH session is lost.
+- A quick network check runs after `apply` and says when things got worse.
+- **More settings under `macora net`:** `ipv6` (automatic, link-local, manual, off), `search` domains, `service on|off`, `order` and `wifi on|off`, all with before → after, `apply confirm` and undo.
+- **`net renew SERVICE` and `net flush`:** new DHCP lease and DNS cache flush. Nothing to undo; flushing `mDNSResponder` needs root and MACORA says so instead of running sudo.
+- **`macora diagnose fix`:** when a layer is failing and the evidence points at one setting (silent DNS servers, or a broken manual address setup), previews the change as before → after. `diagnose fix apply` applies it with `confirm 30`, then re-checks. Otherwise it says what to do by hand.
+- **`macora why HOST`:** one verdict on why a site fails: DNS answer, route (tunnel or not), TCP port 443, certificate and HTTPS timing.
+- **`macora cert HOST [port N]`:** expiry, names, issuer chain and verification result.
+- **`macora port N`:** which of your processes is using a port.
+- `apply` of a DHCP change waits a few seconds for the lease before the network check.
+- Fixed: `macora IFACE up|down|mtu N apply` said "Applied" when macOS had refused the change for lack of privileges.
+- Fixed: the settings of a disabled network service were not read, so a change to it could not be undone.
+- JSON from configuration commands gains `changes`, `undoable` and `history_id`.
+
+## 0.5.2
+
+- **Linux-style views** for people coming from systemd-networkd, iproute2 and systemd-resolved (read-only): `macora links` (`networkctl list` columns IDX LINK TYPE OPERATIONAL SETUP), `macora status [LINK]` (overall state, or one link's addresses, gateway, DNS, speed and counters), `macora ip [addr|link|route|neigh]` (`ip` layout, IPv4 by default, `ipv6`/`all` for more), `macora ss [listening] [tcp|udp] [all]` (`ss` layout). `macora dns` now reads like `resolvectl status` (servers and domains per link); `macora dns raw` keeps the old scutil text. All support `json`, and `links`, `status` and `ip addr|link` work on a saved capture with `from FILE`.
+- **Configuration verbs** on a network service: `dhcp`, `static SERVICE IP/PREFIX ROUTER`, `nameservers SERVICE IP... | empty`, `join SSID` (password from `MACORA_WIFI_PASSWORD`) and `proxy SERVICE web|secureweb|socks|auto|off`. They check the service exists, print the exact `networksetup` command and run it only with `apply`; no sudo. Completions for bash, zsh and fish cover them, with service names.
+- `macora sockets` waits up to 30 s for `lsof` (it was 5 s, which a busy Mac can exceed), and no longer reports "no sockets" as an error.
+- `--apply` is accepted by the new configuration verbs as well as `set`.
+
 ## 0.5.1
 
 - Licensed under the Zyvor Production Licence v2.0: free for non-production use, a commercial license is required for production. SPDX headers added to every file.

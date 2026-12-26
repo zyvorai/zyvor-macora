@@ -43,6 +43,21 @@ macora throughput HOST         # LAN speed to `iperf3 -s` on another machine (br
 
 `scan` needs Location Services to allow your terminal before macOS shows other networks. `lan` only pings addresses; run it on networks you manage. If macOS does not show the ARP table to the terminal, `lan` still lists devices that answer but leaves the MAC column empty.
 
+## One site, one certificate, one port
+
+```sh
+macora why github.com                  # DNS, route/VPN, port 443, certificate, HTTPS timing, one verdict
+macora why github.com redact json      # for a bug report: addresses masked
+macora cert example.com                # expiry, names, chain as sent, verification
+macora cert mail.example.com port 993  # any TLS port
+macora port 3000                       # which of your processes is using it
+```
+
+- `why` and `cert` connect to the site when you run them. `why` exits 1 when a layer fails, `cert` when the certificate is expired or rejected.
+- `why` reports a configured system proxy but does not send its checks through it, so a browser can behave differently.
+- Verification is what `/usr/bin/curl` on this Mac concludes; the OpenSSL return code (checked against `/etc/ssl/cert.pem`) is shown beside it. STARTTLS ports (25, 587) are not supported.
+- `port` sees only your own user's processes. If something else is listening on localhost, it says so without naming it.
+
 ## Shell setup
 
 `eval "$(macora init zsh)"` in `~/.zshrc` turns on completion with descriptions and grey inline suggestions (`macora init bash`, `macora init fish | source` for the others). The Homebrew cask installs the completion files by itself.
@@ -68,6 +83,65 @@ macora completions zsh > ~/.zsh/completions/_macora    # also bash, fish
 ## Changing settings is always a two-step
 
 `macora en0 mtu 1400` prints a preview and changes nothing. Add `apply` (and administrator rights) to run it. The device may still refuse; the error is shown, never hidden.
+
+## Safe changes
+
+```sh
+macora net show                      # every service: address, router, DNS, search, proxy, MTU
+macora net show Wi-Fi json           # one service, for scripts; add redact to hide addresses
+macora nameservers Wi-Fi 1.1.1.1     # preview shows before → after
+macora static Wi-Fi 192.168.1.50/24 192.168.1.1 apply confirm 30
+macora net history                   # what was applied from the command line
+macora net undo                      # preview of the way back
+macora net undo apply                # go back
+```
+
+- `apply` records how to go back **before** it changes anything, then runs a quick network check and says when things got worse.
+- `apply confirm 30` (5 to 600 seconds) puts the old settings back unless you type `keep`. A separate helper process does this, so it still happens if the terminal or SSH session is lost. It cannot run while the Mac is asleep or if the Mac restarts.
+- `net undo apply` reverts the newest change that has not been undone; run it again for the one before.
+- **Cannot be undone:** joining a Wi-Fi network (macOS does not reveal the previous password) and replacing a proxy that uses a password. `confirm` is refused for these.
+- Undoing an auto-proxy URL that was never set leaves a blank, switched-off value, because macOS does not accept an empty one.
+- `net history` covers changes made by the command line, not the app or System Settings. It is kept in `~/Library/Application Support/Macora/history`, readable only by you, without passwords.
+
+### IPv6, search domains, services, order and Wi-Fi
+
+```sh
+macora net ipv6 Wi-Fi                        # show the mode: Automatic, LinkLocal, Manual or Off
+macora net ipv6 Wi-Fi manual 2001:db8::5/64 2001:db8::1
+macora net search Wi-Fi corp.example lab.example     # or: empty
+macora net service "Thunderbolt Bridge" off
+macora net order                             # show the priority order
+macora net order Ethernet Wi-Fi              # these two first, the rest as before
+macora net wifi off apply confirm 30         # back on unless you type keep
+```
+
+Each one previews, applies with `apply`, supports `confirm` and is undone with `net undo apply`. Turning off a service or Wi-Fi, or reordering services, can cut a remote session; use `confirm`.
+
+### Renew and flush
+
+```sh
+macora net renew Wi-Fi apply                 # select DHCP again, keeping any client ID
+macora net flush apply                       # flush the DNS caches
+```
+
+These change no setting, so there is nothing to undo and nothing is added to the history. `net flush` can clear the directory cache as you; telling `mDNSResponder` needs root. MACORA never runs sudo: it reports that the step was skipped and prints the command.
+
+## Diagnose and fix
+
+```sh
+macora diagnose fix                  # what would change, as before → after
+macora diagnose fix apply            # apply, check, keep or revert, then re-check
+macora diagnose fix apply confirm 60 # a longer wait before reverting (5..600)
+```
+
+A change is offered only when a layer is failing and the evidence points at one setting:
+
+| Evidence | Offered change |
+| --- | --- |
+| Names do not resolve, every configured DNS server is silent, `1.1.1.1` answers and the internet is reachable by address | DNS servers → `1.1.1.1` |
+| Address set by hand, nothing on the internet is reachable, and the router is silent or outside the subnet | IPv4 → DHCP |
+
+Everything else (cable or Wi-Fi off, sign-in page, VPN, ISP outage, DHCP not answering, warnings such as a low path MTU) gets advice to follow by hand. `apply` needs you to type `keep`, so it cannot run with `json` or `redact`. `macora net undo apply` reverts a kept fix.
 
 ## What redaction does and does not do
 
