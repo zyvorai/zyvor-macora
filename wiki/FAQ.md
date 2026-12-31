@@ -14,6 +14,6 @@
 
 **Does a `utun` interface mean I am on a VPN?** Not necessarily. Macora does not claim VPN ownership from an interface's presence.
 
-**Can the app change Wi-Fi or DNS?** Yes, with typed validation, a preview and explicit authorization. Those flows (administrator prompts, Wi-Fi join, Location permission) have not been exercised on hardware yet; see [docs/TESTING.md](https://github.com/zyvorai/zyvor-macora/blob/main/docs/TESTING.md).
+**Can the app change Wi-Fi or DNS?** Yes, with typed validation, a preview and explicit authorization. Those flows (administrator prompts, Wi-Fi join, Location permission) have not been exercised on hardware yet.
 
 **Where are the screenshots from?** The README screenshots use simulated demo data (`--demo`); the terminal output is real.
